@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan 2019 - Abogacía UNT</title>
+    <style>
+        :root {
+            --pink-glow: #ff0080;
+            --pink-light: #ff66b2;
+            --bg-white: #ffffff;
+            --text-dark: #222;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            background-image: 
+                linear-gradient(rgba(255, 0, 128, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 128, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--text-dark);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--bg-white);
+            border: 3px solid var(--pink-glow);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 0 25px rgba(255, 0, 128, 0.4);
+            position: relative;
+        }
+
+        .header-alert {
+            background: #d4879b;
+            color: black;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 0.8em;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        .progress-container {
+            border: 2px solid black;
+            height: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            background: white;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #d4879b;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        h1 {
+            color: var(--pink-glow);
+            text-align: center;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .nav-btn {
+            background: white;
+            color: black;
+            border: 2px solid black;
+            padding: 8px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: 0.3s;
+        }
+
+        .nav-btn.active {
+            background: var(--pink-glow);
+            color: white;
+            border-color: var(--pink-glow);
+            box-shadow: 0 0 15px var(--pink-glow);
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .year-container {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .year-title {
+            color: var(--pink-glow);
+            text-align: center;
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .semester-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .semester-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .materia-pill {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 50px;
+            padding: 8px 15px;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+
+        .materia-pill:hover { border-color: var(--pink-glow); }
+
+        input[type="checkbox"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #555;
+            border-radius: 4px;
+            margin-right: 12px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        input[type="checkbox"]:checked {
+            background: var(--pink-glow);
+            border-color: var(--pink-glow);
+        }
+
+        input[type="checkbox"]:checked::after {
+            content: "✓";
+            color: white;
+            position: absolute;
+            left: 2px;
+            top: -2px;
+            font-size: 14px;
+        }
+
+        .materia-name {
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .materia-name.done {
+            text-decoration: line-through;
+            color: var(--pink-glow);
+        }
+
+        @media (max-width: 600px) {
+            .semester-grid { grid-template-columns: 1fr; }
+            .nav-menu { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="header-alert">Universidad Nacional de Tucuman</div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="pb"></div>
+        <div class="progress-text" id="pt">0,00% COMPLETADO</div>
+    </div>
+
+    <h1>CARRERA DE ABOGACÍA</h1>
+
+    <div class="nav-menu">
+        <button class="nav-btn active" onclick="tab('t1')">1° y 2° AÑO</button>
+        <button class="nav-btn" onclick="tab('t2')">3° y 4° AÑO</button>
+        <button class="nav-btn" onclick="tab('t3')">5° y 6° AÑO</button>
+    </div>
+
+    <div id="t1" class="page active">
+        <div class="year-container">
+            <h2 class="year-title">1° AÑO</h2>
+            <div class="semester-grid">
+                <div>
+                    <div class="semester-title">1° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m1"> <span class="materia-name">Contenidos Transversales para la construccion ciudadana</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m2"> <span class="materia-name">Historia del Pensamiento Politico y Juridico</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m3"> <span class="materia-name">Interpretacion y Escrituras juridicas basicas</span></div>
+                </div>
+                <div>
+                    <div class="semester-title">2° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m4"> <span class="materia-name">Teoría del Derecho y la Justicia</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m5"> <span class="materia-name">Teoría del Estado</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m6"> <span class="materia-name">Nociones de Economía</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="year-container">
+            <h2 class="year-title">2° AÑO</h2>
+            <div class="semester-grid">
+                <div>
+                    <div class="semester-title">1° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m7"> <span class="materia-name">Lógica</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m8"> <span class="materia-name">Constitucional</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m9"> <span class="materia-name">Derecho Privado: Teoria de la relacion juridica y Derecho de la persona</span></div>
+                </div>
+                <div>
+                    <div class="semester-title">2° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m10"> <span class="materia-name">Nociones de Sociología</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m11"> <span class="materia-name">Derecho Penal 1: Parte General</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m12"> <span class="materia-name">Obligaciones Civiles y Comerciales</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="t2" class="page">
+        <div class="year-container">
+            <h2 class="year-title">3° AÑO</h2>
+            <div class="semester-grid">
+                <div>
+                    <div class="semester-title">1° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m13"> <span class="materia-name">Contratos</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m14"> <span class="materia-name">Derecho Penal 2: Parte Especial</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m15"> <span class="materia-name">Optativa 1</span></div>
+                </div>
+                <div>
+                    <div class="semester-title">2° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m16"> <span class="materia-name">Derecho de la Empresa y los Negocios</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m17"> <span class="materia-name">Derechos Humanos</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m18"> <span class="materia-name">Derecho Procesal 1: Teoria General del Proceso y Proceso Penal</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m19"> <span class="materia-name">Destrezas 2: Argumentacion Oral y Escrita</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="year-container">
+            <h2 class="year-title">4° AÑO</h2>
+            <div class="semester-grid">
+                <div>
+                    <div class="semester-title">1° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m20"> <span class="materia-name">Derecho Societario y Cambiario</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m21"> <span class="materia-name">Derecho Ambiental</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m22"> <span class="materia-name">Derecho Procesal 2: Proceso Civil y Comercial</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m23"> <span class="materia-name">Optativa 2</span></div>
+                </div>
+                <div>
+                    <div class="semester-title">2° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m24"> <span class="materia-name">Derechos Reales</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m25"> <span class="materia-name">Derecho del Consumidor</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m26"> <span class="materia-name">Derecho del Trabajo y Derecho de la Seguridad Social</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m27"> <span class="materia-name">Destrezas 3: Investigacion Juridica</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="t3" class="page">
+        <div class="year-container">
+            <h2 class="year-title">5° AÑO</h2>
+            <div class="semester-grid">
+                <div>
+                    <div class="semester-title">1° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m28"> <span class="materia-name">Derecho de Familia y de las Sucesiones</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m29"> <span class="materia-name">Derecho del Transporte</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m30"> <span class="materia-name">Filosofía del Derecho</span></div>
+                </div>
+                <div>
+                    <div class="semester-title">2° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m31"> <span class="materia-name">Concursos y Privilegios</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m32"> <span class="materia-name">Derecho Administrativo</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m33"> <span class="materia-name">Optativa 3</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m34"> <span class="materia-name">Destrezas 4: Habilidades para el Litigio</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="year-container">
+            <h2 class="year-title">6° AÑO</h2>
+            <div class="semester-grid">
+                <div>
+                    <div class="semester-title">1° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m35"> <span class="materia-name">Derecho Tributario y Derecho Financiero</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m36"> <span class="materia-name">Derecho Internacional Público y Politica Exterior</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m37"> <span class="materia-name">Optativa 4</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m38"> <span class="materia-name">Destrezas 5</span></div>
+                </div>
+                <div>
+                    <div class="semester-title">2° Semestre</div>
+                    <div class="materia-pill"><input type="checkbox" id="m39"> <span class="materia-name">Derecho Internacional Privado</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m40"> <span class="materia-name">Optativa 5</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m41"> <span class="materia-name">Practica Profesional aplicada</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function tab(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const checks = document.querySelectorAll('input[type="checkbox"]');
+        const key = "DERECHO_UNT_V_FINAL";
+        
+        const reqs = {
+            'm7':['m1','m2','m4'], 'm10':['m1','m2','m5'], 'm8':['m1','m2','m4','m5'], 'm9':['m1','m4','m6','m3'],
+            'm12':['m9'], 'm11':['m8'], 'm13':['m12'], 'm14':['m11'], 'm16':['m13'], 'm18':['m8','m9','m14'],
+            'm17':['m8'], 'm19':['m3','m7','m10'], 'm20':['m16'], 'm22':['m12','m18'], 'm21':['m8','m13'],
+            'm26':['m8','m13'], 'm24':['m8','m13'], 'm25':['m8','m13'], 'm27':['m12','m19','m11'],
+            'm28':['m18','m24'], 'm29':['m16'], 'm30':['m10','m17'], 'm31':['m20','m22'], 'm32':['m24','m22'],
+            'm34':['m27','m13','m18'], 'm35':['m32'], 'm36':['m17'], 'm39':['m28','m31'], 'm38':['m28','m22','m34']
+        };
+
+        const saved = JSON.parse(localStorage.getItem(key)) || {};
+        checks.forEach(c => {
+            if (saved[c.id]) c.checked = true;
+            c.addEventListener('change', (e) => {
+                if (c.checked) {
+                    let missing = [];
+                    (reqs[c.id] || []).forEach(r => {
+                        if (!document.getElementById(r).checked) missing.push(document.getElementById(r).nextElementSibling.innerText);
+                    });
+                    if (missing.length > 0) {
+                        e.preventDefault(); c.checked = false;
+                        alert("Faltan correlativas: " + missing.join(" | "));
+                        return;
+                    }
+                } else {
+                    uncheckDep(c.id);
+                }
+                sync();
+            });
+        });
+
+        function uncheckDep(id) {
+            for (let dep in reqs) {
+                if (reqs[dep].includes(id)) {
+                    let el = document.getElementById(dep);
+                    if (el.checked) { el.checked = false; uncheckDep(dep); }
+                }
+            }
+        }
+
+        function sync() {
+            const data = {};
+            checks.forEach(c => {
+                data[c.id] = c.checked;
+                c.nextElementSibling.classList.toggle('done', c.checked);
+            });
+            localStorage.setItem(key, JSON.stringify(data));
+            
+            // Cálculo dinámico para evitar el 102.50%
+            const totalMaterias = checks.length;
+            const done = Array.from(checks).filter(c => c.checked).length;
+            const per = ((done / totalMaterias) * 100).toFixed(2);
+            
+            document.getElementById('pb').style.width = per + "%";
+            document.getElementById('pt').innerText = per.replace('.', ',') + "% COMPLETADO";
+
+            // Cartel de felicitaciones al llegar al 100%
+            if (done === totalMaterias && totalMaterias > 0) {
+                setTimeout(() => {
+                    alert("¡Felicidades, te acabas de recibir de Abogada en la UNT!");
+                }, 300); // Pequeño retraso para que la barra se dibuje completa primero
+            }
+        }
+        sync();
+    });
+</script>
+
+</body>
+</html>
