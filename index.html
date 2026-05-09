@@ -225,7 +225,7 @@
                     <div class="semester-title">1° Semestre</div>
                     <div class="materia-pill"><input type="checkbox" id="m1"> <span class="materia-name">Contenidos Transversales para la construccion ciudadana</span></div>
                     <div class="materia-pill"><input type="checkbox" id="m2"> <span class="materia-name">Historia del Pensamiento Politico y Juridico</span></div>
-                    <div class="materia-pill"><input type="checkbox" id="m3"> <span class="materia-name">Interpretacion y Escrituras juridicas basicas</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m3"> <span class="materia-name">Destrezas I: Interpretacion y Escrituras juridicas basicas</span></div>
                 </div>
                 <div>
                     <div class="semester-title">2° Semestre</div>
@@ -242,7 +242,7 @@
                 <div>
                     <div class="semester-title">1° Semestre</div>
                     <div class="materia-pill"><input type="checkbox" id="m7"> <span class="materia-name">Lógica</span></div>
-                    <div class="materia-pill"><input type="checkbox" id="m8"> <span class="materia-name">Constitucional</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m8"> <span class="materia-name">Derecho Constitucional</span></div>
                     <div class="materia-pill"><input type="checkbox" id="m9"> <span class="materia-name">Derecho Privado: Teoria de la relacion juridica y Derecho de la persona</span></div>
                 </div>
                 <div>
@@ -280,7 +280,7 @@
             <div class="semester-grid">
                 <div>
                     <div class="semester-title">1° Semestre</div>
-                    <div class="materia-pill"><input type="checkbox" id="m20"> <span class="materia-name">Derecho Societario y Cambiario</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m20"> <span class="materia-name">Derecho Societario y Derecho Cambiario</span></div>
                     <div class="materia-pill"><input type="checkbox" id="m21"> <span class="materia-name">Derecho Ambiental</span></div>
                     <div class="materia-pill"><input type="checkbox" id="m22"> <span class="materia-name">Derecho Procesal 2: Proceso Civil y Comercial</span></div>
                     <div class="materia-pill"><input type="checkbox" id="m23"> <span class="materia-name">Optativa 2</span></div>
@@ -324,13 +324,13 @@
                     <div class="materia-pill"><input type="checkbox" id="m35"> <span class="materia-name">Derecho Tributario y Derecho Financiero</span></div>
                     <div class="materia-pill"><input type="checkbox" id="m36"> <span class="materia-name">Derecho Internacional Público y Politica Exterior</span></div>
                     <div class="materia-pill"><input type="checkbox" id="m37"> <span class="materia-name">Optativa 4</span></div>
-                    <div class="materia-pill"><input type="checkbox" id="m38"> <span class="materia-name">Destrezas 5</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m38"> <span class="materia-name">Destrezas 5: Practica profesional aplicada</span></div>
                 </div>
                 <div>
                     <div class="semester-title">2° Semestre</div>
                     <div class="materia-pill"><input type="checkbox" id="m39"> <span class="materia-name">Derecho Internacional Privado</span></div>
                     <div class="materia-pill"><input type="checkbox" id="m40"> <span class="materia-name">Optativa 5</span></div>
-                    <div class="materia-pill"><input type="checkbox" id="m41"> <span class="materia-name">Practica Profesional aplicada</span></div>
+                    <div class="materia-pill"><input type="checkbox" id="m41"> <span class="materia-name">Destrezas 5: Practica profesional aplicada</span></div>
                 </div>
             </div>
         </div>
@@ -349,13 +349,38 @@
         const checks = document.querySelectorAll('input[type="checkbox"]');
         const key = "DERECHO_UNT_V_FINAL";
         
+        // CORRELATIVIDADES ACTUALIZADAS SEGÚN LAS IMÁGENES
         const reqs = {
-            'm7':['m1','m2','m4'], 'm10':['m1','m2','m5'], 'm8':['m1','m2','m4','m5'], 'm9':['m1','m4','m6','m3'],
-            'm12':['m9'], 'm11':['m8'], 'm13':['m12'], 'm14':['m11'], 'm16':['m13'], 'm18':['m8','m9','m14'],
-            'm17':['m8'], 'm19':['m3','m7','m10'], 'm20':['m16'], 'm22':['m12','m18'], 'm21':['m8','m13'],
-            'm26':['m8','m13'], 'm24':['m8','m13'], 'm25':['m8','m13'], 'm27':['m12','m19','m11'],
-            'm28':['m18','m24'], 'm29':['m16'], 'm30':['m10','m17'], 'm31':['m20','m22'], 'm32':['m24','m22'],
-            'm34':['m27','m13','m18'], 'm35':['m32'], 'm36':['m17'], 'm39':['m28','m31'], 'm38':['m28','m22','m34']
+            'm7':['m1','m2','m4'],
+            'm10':['m1','m2','m5'],
+            'm8':['m1','m2','m4','m5'],
+            'm9':['m1','m4','m6'],
+            'm12':['m9'],
+            'm11':['m8'],
+            'm13':['m12'],
+            'm14':['m11'],
+            'm16':['m13'],
+            'm18':['m8','m9','m14'],
+            'm17':['m8'],
+            'm19':['m3','m7','m10'],
+            'm20':['m16'],
+            'm22':['m12','m18'],
+            'm21':['m8','m13'],
+            'm26':['m8','m13'],
+            'm24':['m8','m13'],
+            'm25':['m8','m13'],
+            'm27':['m12','m19','m11'],
+            'm28':['m18','m24'],
+            'm29':['m16'],
+            'm30':['m10','m17','m25','m26'],
+            'm31':['m20','m22'],
+            'm32':['m24','m22'],
+            'm34':['m27','m13','m18'],
+            'm35':['m32'],
+            'm36':['m17','m22','m29','m32','m21'],
+            'm39':['m28','m31'],
+            'm38':['m28','m22','m34'],
+            'm41':['m28','m22','m34']
         };
 
         const saved = JSON.parse(localStorage.getItem(key)) || {};
